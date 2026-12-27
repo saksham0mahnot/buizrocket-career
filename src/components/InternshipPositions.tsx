@@ -8,7 +8,6 @@ import {
   Palette,
   ShieldCheck,
   Smartphone,
-  Sparkles,
 } from 'lucide-react';
 import { INTERNSHIP_POSITIONS } from '@/data/internships';
 import type { InternshipId, InternshipPosition } from '@/types';
@@ -65,13 +64,9 @@ export const InternshipPositions: React.FC<InternshipPositionsProps> = ({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1A7A3C]">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            Internship Opportunities
-          </span>
           <h2
             id="positions-heading"
-            className="mt-3 text-3xl sm:text-4xl lg:text-[42px] font-black tracking-[-0.025em] text-[#071512]"
+            className="text-3xl sm:text-4xl lg:text-[42px] font-black tracking-[-0.025em] text-[#071512]"
           >
             Five Hands-On Roles.{' '}
             <span className="text-[#1A7A3C]">Real Product Exposure.</span>
@@ -103,17 +98,15 @@ export const InternshipPositions: React.FC<InternshipPositionsProps> = ({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition-all cursor-pointer ${
-                  isActive
-                    ? 'bg-[#1A7A3C] text-white shadow-sm shadow-[#1A7A3C]/25'
-                    : 'bg-[#F6F3EC] text-[#071512]/75 hover:bg-[#EAE3D7] hover:text-[#071512]'
-                }`}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition-all cursor-pointer ${isActive
+                  ? 'bg-[#1A7A3C] text-white shadow-sm shadow-[#1A7A3C]/25'
+                  : 'bg-[#F6F3EC] text-[#071512]/75 hover:bg-[#EAE3D7] hover:text-[#071512]'
+                  }`}
               >
                 <span>{category}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.5 text-[11px] font-extrabold leading-none ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-[#071512]/8 text-[#071512]/65'
-                  }`}
+                  className={`rounded-full px-1.5 py-0.5 text-[11px] font-extrabold leading-none ${isActive ? 'bg-white/20 text-white' : 'bg-[#071512]/8 text-[#071512]/65'
+                    }`}
                 >
                   {count}
                 </span>
@@ -132,11 +125,10 @@ export const InternshipPositions: React.FC<InternshipPositionsProps> = ({
             return (
               <article
                 key={role.id}
-                className={`group flex flex-col justify-between rounded-3xl border bg-[#FCFBF8] p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#071512]/6 ${
-                  isSelected
-                    ? 'border-[#1A7A3C] ring-2 ring-[#1A7A3C]/20 bg-white'
-                    : 'border-[#071512]/10 hover:border-[#1A7A3C]/40'
-                } ${isSpanFullOnDesktop ? 'lg:col-span-2' : ''}`}
+                className={`group flex flex-col justify-between rounded-3xl border bg-[#FCFBF8] p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#071512]/6 ${isSelected
+                  ? 'border-[#1A7A3C] ring-2 ring-[#1A7A3C]/20 bg-white'
+                  : 'border-[#071512]/10 hover:border-[#1A7A3C]/40'
+                  } ${isSpanFullOnDesktop ? 'lg:col-span-2' : ''}`}
               >
                 <div>
                   {/* Card Top */}
@@ -174,9 +166,8 @@ export const InternshipPositions: React.FC<InternshipPositionsProps> = ({
 
                   {/* Body Content (2 columns on the wide 5th card for visual balance) */}
                   <div
-                    className={`mt-6 grid gap-6 ${
-                      isSpanFullOnDesktop ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'
-                    }`}
+                    className={`mt-6 grid gap-6 ${isSpanFullOnDesktop ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'
+                      }`}
                   >
                     {/* Responsibilities */}
                     <div>
@@ -250,13 +241,12 @@ export const InternshipPositions: React.FC<InternshipPositionsProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectPosition(role.id)}
-                    className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#0B3A1E] text-white hover:bg-[#146330]'
-                        : 'bg-[#1A7A3C] text-white shadow-sm shadow-[#1A7A3C]/20 hover:bg-[#146330] group-hover:shadow-md'
-                    }`}
+                    className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-all cursor-pointer ${isSelected
+                      ? 'bg-[#0B3A1E] text-white hover:bg-[#146330]'
+                      : 'bg-[#1A7A3C] text-white shadow-sm shadow-[#1A7A3C]/20 hover:bg-[#146330] group-hover:shadow-md'
+                      }`}
                   >
-                    {isSelected ? 'Selected — Book Interview Slot' : 'Apply / Select This Position'}
+                    {isSelected ? 'Selected Interview Slot' : 'Apply'}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>

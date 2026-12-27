@@ -7,7 +7,6 @@ import {
   Clock,
   Globe,
   Layers,
-  Sparkles,
 } from 'lucide-react';
 import { INTERNSHIP_POSITIONS } from '@/data/internships';
 import { INTERVIEW_DATES } from '@/utils/schedule';
@@ -67,14 +66,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Content Column */}
           <div className="lg:col-span-7 animate-fade-up">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#1A7A3C]/20 bg-white/90 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[#1A7A3C] shadow-xs">
-              <Sparkles className="h-3.5 w-3.5 text-[#2DBA5A]" aria-hidden="true" />
-              BuizRocket Careers &bull; Internship Cohort
-            </div>
-
             <h1
               id="hero-heading"
-              className="mt-6 text-4xl sm:text-5xl lg:text-[54px] font-black leading-[1.08] tracking-[-0.03em] text-[#071512]"
+              className="text-4xl sm:text-5xl lg:text-[54px] font-black leading-[1.08] tracking-[-0.03em] text-[#071512]"
             >
               Build Your Skills.{' '}
               <span className="bg-gradient-to-r from-[#1A7A3C] via-[#1D8F46] to-[#2DBA5A] bg-clip-text text-transparent">

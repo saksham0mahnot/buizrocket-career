@@ -361,13 +361,9 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1A7A3C]">
-            <CalendarCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
-            Integrated Interview Booking
-          </span>
           <h2
             id="booking-heading"
-            className="mt-3 text-3xl sm:text-4xl lg:text-[42px] font-black tracking-[-0.025em] text-[#071512]"
+            className="text-3xl sm:text-4xl lg:text-[42px] font-black tracking-[-0.025em] text-[#071512]"
           >
             Schedule Your{' '}
             <span className="text-[#1A7A3C]">30-Minute Interview.</span>

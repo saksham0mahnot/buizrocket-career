@@ -8,11 +8,15 @@ import {
   FolderGit2,
   Lightbulb,
   Rocket,
-  Sparkles,
   Users,
+  type LucideIcon,
 } from 'lucide-react';
 
-const BENEFITS = [
+const BENEFITS: Array<{
+  icon?: LucideIcon;
+  title: string;
+  description: string;
+}> = [
   {
     icon: Rocket,
     title: 'Real-World Project Exposure',
@@ -44,7 +48,6 @@ const BENEFITS = [
       'Gain direct exposure to task planning, timelines, deadlines, accountability, and structured team updates.',
   },
   {
-    icon: Sparkles,
     title: 'Mentorship & Guidance',
     description:
       'Receive mentorship, feedback, and direction from team members wherever available throughout your internship cycle.',
@@ -90,13 +93,9 @@ export const BenefitsSection: React.FC = () => {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#3ECF6F]">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            Learning &amp; Professional Benefits
-          </span>
           <h2
             id="benefits-heading"
-            className="mt-3 text-3xl sm:text-4xl lg:text-[42px] font-black tracking-[-0.025em] text-white"
+            className="text-3xl sm:text-4xl lg:text-[42px] font-black tracking-[-0.025em] text-white"
           >
             Designed for Growth,{' '}
             <span className="text-[#3ECF6F]">Not Just a Title.</span>
@@ -122,10 +121,12 @@ export const BenefitsSection: React.FC = () => {
                     : ''
                 }`}
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#3ECF6F]/12 text-[#3ECF6F] ring-1 ring-[#3ECF6F]/25 transition-colors group-hover:bg-[#3ECF6F]/20">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div className={isFinalWide ? '' : 'mt-4'}>
+                {Icon && (
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#3ECF6F]/12 text-[#3ECF6F] ring-1 ring-[#3ECF6F]/25 transition-colors group-hover:bg-[#3ECF6F]/20">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                )}
+                <div className={isFinalWide || !Icon ? '' : 'mt-4'}>
                   <h3 className="text-base font-extrabold text-white">{benefit.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/68">
                     {benefit.description}
