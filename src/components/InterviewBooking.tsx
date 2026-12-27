@@ -1,23 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  AlertCircle,
-  AlertTriangle,
-  ArrowRight,
-  Calendar,
-  CalendarCheck2,
-  Check,
-  CheckCircle2,
-  Clock,
-  Copy,
-  ExternalLink,
-  Globe,
-  Loader2,
-  Mail,
-  RefreshCw,
-  ShieldCheck,
-  User,
-  Video,
-} from 'lucide-react';
 import { SITE_CONFIG } from '@/config/siteConfig';
 import { INTERNSHIP_BY_ID, INTERNSHIP_POSITIONS } from '@/data/internships';
 import {
@@ -382,7 +363,6 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
             role="status"
             className="mt-8 flex flex-col sm:flex-row items-start gap-3.5 rounded-2xl border border-amber-700/25 bg-amber-50 p-5 text-amber-950"
           >
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
             <div className="text-sm leading-relaxed">
               <p className="font-extrabold">Live booking backend not connected yet</p>
               <p className="mt-1 text-amber-900/90">
@@ -415,10 +395,10 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
         {confirmation ? (
           <div className="mt-10 mx-auto max-w-3xl overflow-hidden rounded-3xl border border-[#1A7A3C]/30 bg-white shadow-xl shadow-[#1A7A3C]/8 animate-fade-up">
             <div className="bg-gradient-to-r from-[#0B3A1E] via-[#146330] to-[#1A7A3C] px-6 sm:px-10 py-8 text-white">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
-                <CheckCircle2 className="h-8 w-8 text-[#9BF0B8]" aria-hidden="true" />
+              <div className="inline-flex items-center rounded-full bg-white/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#9BF0B8] ring-1 ring-white/25">
+                Confirmed
               </div>
-              <h3 className="mt-5 text-2xl sm:text-3xl font-black tracking-tight">
+              <h3 className="mt-4 text-2xl sm:text-3xl font-black tracking-tight">
                 Interview Scheduled!
               </h3>
               <p className="mt-2 text-sm sm:text-base text-white/85">
@@ -473,8 +453,7 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
 
               {/* Google Meet & Calendar Links */}
               <div className="rounded-2xl border border-[#1A7A3C]/20 bg-[#1A7A3C]/[0.04] p-5 space-y-3">
-                <div className="flex items-center gap-2 text-sm font-extrabold text-[#1A7A3C]">
-                  <Video className="h-4.5 w-4.5" aria-hidden="true" />
+                <div className="text-sm font-extrabold text-[#1A7A3C]">
                   Google Meet Link
                 </div>
                 {confirmation.meetLink ? (
@@ -493,17 +472,7 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                         onClick={handleCopyMeetLink}
                         className="inline-flex items-center gap-1.5 rounded-xl border border-[#071512]/15 bg-white px-3.5 py-2.5 text-xs font-bold text-[#071512] hover:border-[#1A7A3C]/40 cursor-pointer"
                       >
-                        {copiedMeet ? (
-                          <>
-                            <Check className="h-3.5 w-3.5 text-[#1A7A3C]" />
-                            Copied
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3.5 w-3.5" />
-                            Copy
-                          </>
-                        )}
+                        {copiedMeet ? 'Copied' : 'Copy'}
                       </button>
                       <a
                         href={confirmation.meetLink}
@@ -511,8 +480,7 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-xl bg-[#1A7A3C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#146330]"
                       >
-                        Join Meet
-                        <ExternalLink className="h-3.5 w-3.5" />
+                        Join Meet &nearr;
                       </a>
                     </div>
                   </div>
@@ -529,9 +497,7 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1A7A3C] hover:underline pt-1"
                   >
-                    <Calendar className="h-3.5 w-3.5" />
-                    Open event in Google Calendar
-                    <ExternalLink className="h-3 w-3" />
+                    Open event in Google Calendar &nearr;
                   </a>
                 )}
               </div>
@@ -545,7 +511,6 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                       : 'bg-amber-50 text-amber-900 border border-amber-200'
                   }`}
                 >
-                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>
                     {confirmation.emailSent
                       ? 'Confirmation email sent to your inbox.'
@@ -559,7 +524,6 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                       : 'bg-amber-50 text-amber-900 border border-amber-200'
                   }`}
                 >
-                  <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>
                     {confirmation.organizerNotified
                       ? 'BuizRocket recruitment team notified.'
@@ -595,7 +559,7 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                         : 'bg-[#1A7A3C]/12 text-[#1A7A3C]'
                     }`}
                   >
-                    {detailsConfirmed ? <Check className="h-4.5 w-4.5" /> : '1'}
+                    {detailsConfirmed ? '✓' : '1'}
                   </span>
                   <div>
                     <h3 className="text-lg font-black text-[#071512]">Candidate Details</h3>
@@ -782,7 +746,7 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                   className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1A7A3C] px-6 py-3.5 text-sm font-bold text-white shadow-sm shadow-[#1A7A3C]/25 transition-all hover:bg-[#146330] cursor-pointer"
                 >
                   {detailsConfirmed ? 'Update Details & Continue to Slots' : 'Continue to Select Time Slot'}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <span aria-hidden="true">&rarr;</span>
                 </button>
 
                 <p className="text-[11.5px] leading-relaxed text-[#6B7280]">
@@ -816,12 +780,11 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                           : 'bg-[#071512]/8 text-[#071512]/50'
                     }`}
                   >
-                    {selectedSlot ? <Check className="h-4.5 w-4.5" /> : '2'}
+                    {selectedSlot ? '✓' : '2'}
                   </span>
                   <div>
                     <h3 className="text-lg font-black text-[#071512]">Select Date &amp; Time</h3>
-                    <p className="flex items-center gap-1.5 text-xs text-[#6B7280]">
-                      <Globe className="h-3.5 w-3.5 text-[#1A7A3C]" aria-hidden="true" />
+                    <p className="text-xs text-[#6B7280]">
                       {SITE_CONFIG.timezoneLabel} &bull; 30-minute interviews
                     </p>
                   </div>
@@ -834,11 +797,14 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                     disabled={availabilityStatus === 'loading'}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-[#071512]/12 bg-[#F6F3EC] px-3 py-2 text-xs font-bold text-[#071512] transition-colors hover:border-[#1A7A3C]/40 hover:text-[#1A7A3C] disabled:opacity-60 cursor-pointer"
                   >
-                    <RefreshCw
-                      className={`h-3.5 w-3.5 ${
+                    <span
+                      aria-hidden="true"
+                      className={`inline-block ${
                         availabilityStatus === 'loading' ? 'animate-spin' : ''
                       }`}
-                    />
+                    >
+                      &#8635;
+                    </span>
                     Refresh
                     {lastSyncedAt && availabilityStatus === 'live' && (
                       <span className="hidden sm:inline font-medium text-[#6B7280]">
@@ -852,7 +818,6 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
               {/* Gate Reminder if Step 1 not confirmed yet */}
               {!detailsConfirmed && (
                 <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-[#1A7A3C]/20 bg-[#1A7A3C]/[0.05] px-4 py-3 text-xs sm:text-sm font-medium text-[#0F4D26]">
-                  <User className="h-4 w-4 shrink-0 text-[#1A7A3C]" aria-hidden="true" />
                   <span>
                     Fill in your details in <strong>Step 1</strong> and click{' '}
                     <strong>Continue to Select Time Slot</strong> to unlock slot booking.
@@ -919,7 +884,10 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
               {/* Loading / Error states for live availability */}
               {availabilityStatus === 'loading' && (
                 <div className="mt-6 flex items-center justify-center gap-2.5 rounded-2xl border border-[#071512]/8 bg-[#F6F3EC] py-10 text-sm font-semibold text-[#4B5563]">
-                  <Loader2 className="h-5 w-5 animate-spin text-[#1A7A3C]" />
+                  <span
+                    aria-hidden="true"
+                    className="h-4 w-4 rounded-full border-2 border-[#1A7A3C]/25 border-t-[#1A7A3C] animate-spin"
+                  />
                   Checking live Google Calendar availability...
                 </div>
               )}
@@ -929,20 +897,16 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                   role="alert"
                   className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-900"
                 >
-                  <div className="flex items-start gap-3">
-                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
-                    <div>
-                      <p className="font-bold">Could not load live slot availability</p>
-                      <p className="mt-1 text-red-800">{availabilityError}</p>
-                      <button
-                        type="button"
-                        onClick={() => void loadAvailability()}
-                        className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-red-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-red-800 cursor-pointer"
-                      >
-                        <RefreshCw className="h-3.5 w-3.5" />
-                        Retry Availability Check
-                      </button>
-                    </div>
+                  <div>
+                    <p className="font-bold">Could not load live slot availability</p>
+                    <p className="mt-1 text-red-800">{availabilityError}</p>
+                    <button
+                      type="button"
+                      onClick={() => void loadAvailability()}
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-red-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-red-800 cursor-pointer"
+                    >
+                      Retry Availability Check
+                    </button>
                   </div>
                 </div>
               )}
@@ -953,8 +917,7 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                   {groupedSlots.map((group) => (
                     <div key={group.label}>
                       <div className="flex items-center justify-between mb-2.5">
-                        <h4 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[#071512]/65">
-                          <Clock className="h-3.5 w-3.5 text-[#1A7A3C]" aria-hidden="true" />
+                        <h4 className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#071512]/65">
                           {group.label}
                         </h4>
                         <span className="text-[11px] font-medium text-[#6B7280]">
@@ -1038,7 +1001,6 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                   role="alert"
                   className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm font-medium text-amber-950"
                 >
-                  <AlertTriangle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-amber-700" />
                   <span>{slotError}</span>
                 </div>
               )}
@@ -1048,7 +1010,6 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                   role="alert"
                   className="mt-4 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm font-medium text-red-900"
                 >
-                  <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-red-600" />
                   <span>{submitError.message}</span>
                 </div>
               )}
@@ -1093,14 +1054,14 @@ export const InterviewBooking: React.FC<InterviewBookingProps> = ({
                   >
                     {submitting ? (
                       <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span
+                          aria-hidden="true"
+                          className="h-4 w-4 rounded-full border-2 border-white/35 border-t-white animate-spin"
+                        />
                         Confirming Slot...
                       </>
                     ) : (
-                      <>
-                        Confirm Interview Booking
-                        <CalendarCheck2 className="h-4 w-4" />
-                      </>
+                      'Confirm Interview Booking'
                     )}
                   </button>
                 </div>

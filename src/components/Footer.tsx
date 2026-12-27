@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowUp, Mail, MapPin } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/siteConfig';
 import {
   FooterDesignerIllustration,
@@ -91,7 +90,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onNavigateSection
               title="Back to Top"
             >
               <span>Back to Top</span>
-              <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+              <span aria-hidden="true">&uarr;</span>
             </button>
 
             {/* Primary Navigation Links */}
@@ -144,8 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onNavigateSection
             {/* Address & Connect With Us */}
             <div className="w-full pt-5 border-t border-[#00050B]/10 grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs text-[#00050B]/80">
               <div className="flex flex-col gap-1 items-center sm:items-start text-center sm:text-left">
-                <span className="font-bold text-[#00050B] uppercase tracking-wider flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#1a7a3c]" aria-hidden="true" />
+                <span className="font-bold text-[#00050B] uppercase tracking-wider">
                   Head Office &amp; Address
                 </span>
                 <span>BuizRocket Inc., Tech Hub Tower 4</span>
@@ -153,14 +151,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onNavigateSection
                 {SITE_CONFIG.isRecruitmentEmailConfigured ? (
                   <a
                     href={`mailto:${SITE_CONFIG.recruitmentEmail}`}
-                    className="flex items-center gap-1 mt-1 text-[#1a7a3c] font-semibold hover:underline"
+                    className="mt-1 text-[#1a7a3c] font-semibold hover:underline"
                   >
-                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                     {SITE_CONFIG.recruitmentEmail}
                   </a>
                 ) : (
-                  <span className="flex items-center gap-1 mt-1 text-amber-800 font-semibold">
-                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="mt-1 text-amber-800 font-semibold">
                     [CONFIGURE OFFICIAL RECRUITMENT EMAIL]
                   </span>
                 )}
@@ -179,7 +175,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onNavigateSection
                       title={`Email (${SITE_CONFIG.recruitmentEmail})`}
                       aria-label="Email BuizRocket"
                     >
-                      <Mail className="w-4 h-4" />
+                      <svg
+                        className="w-4 h-4 stroke-current fill-none stroke-2"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                      </svg>
                     </a>
                   )}
 

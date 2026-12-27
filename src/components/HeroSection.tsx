@@ -1,13 +1,4 @@
 import React from 'react';
-import {
-  ArrowRight,
-  Briefcase,
-  CalendarClock,
-  CalendarDays,
-  Clock,
-  Globe,
-  Layers,
-} from 'lucide-react';
 import { INTERNSHIP_POSITIONS } from '@/data/internships';
 import { INTERVIEW_DATES } from '@/utils/schedule';
 import type { InternshipId } from '@/types';
@@ -20,22 +11,18 @@ interface HeroSectionProps {
 
 const HIGHLIGHTS = [
   {
-    icon: Briefcase,
     label: '5 Internship Opportunities',
     sub: 'Across tech, QA, design & ops',
   },
   {
-    icon: Globe,
     label: 'Fully Remote',
     sub: 'Work from anywhere in India',
   },
   {
-    icon: Clock,
     label: 'Minimum 4-Week Commitment',
     sub: 'Extendable in 4-week cycles',
   },
   {
-    icon: Layers,
     label: 'Practical Project Experience',
     sub: 'Real startup deliverables',
   },
@@ -91,37 +78,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1A7A3C] px-7 py-4 text-[15px] font-bold text-white shadow-lg shadow-[#1A7A3C]/25 transition-all hover:bg-[#146330] hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#1A7A3C]/30 cursor-pointer"
               >
                 Explore Internship Positions
-                <ArrowRight className="h-4.5 w-4.5" aria-hidden="true" />
+                <span aria-hidden="true">&rarr;</span>
               </button>
               <button
                 type="button"
                 onClick={onScheduleInterview}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#071512]/18 bg-white px-7 py-4 text-[15px] font-bold text-[#071512] shadow-xs transition-all hover:border-[#1A7A3C]/50 hover:text-[#1A7A3C] hover:-translate-y-0.5 cursor-pointer"
               >
-                <CalendarDays className="h-4.5 w-4.5 text-[#1A7A3C]" aria-hidden="true" />
                 Schedule Your Interview
               </button>
             </div>
 
             {/* 4 Key Highlights */}
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {HIGHLIGHTS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.label}
-                    className="flex items-start gap-3.5 rounded-2xl border border-[#071512]/8 bg-white/85 p-4 backdrop-blur-sm shadow-xs transition-all hover:border-[#1A7A3C]/25 hover:bg-white"
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1A7A3C]/10 text-[#1A7A3C]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-bold text-[#071512]">{item.label}</p>
-                      <p className="mt-0.5 text-xs font-medium text-[#4B5563]">{item.sub}</p>
-                    </div>
-                  </div>
-                );
-              })}
+              {HIGHLIGHTS.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-2xl border border-[#071512]/8 bg-white/85 p-4 backdrop-blur-sm shadow-xs transition-all hover:border-[#1A7A3C]/25 hover:bg-white"
+                >
+                  <p className="text-sm font-bold text-[#071512]">{item.label}</p>
+                  <p className="mt-0.5 text-xs font-medium text-[#4B5563]">{item.sub}</p>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -179,15 +157,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           {role.category} &bull; {role.duration}
                         </p>
                       </div>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-white/40 transition-transform group-hover:translate-x-0.5 group-hover:text-[#3ECF6F]" />
+                      <span
+                        aria-hidden="true"
+                        className="shrink-0 text-white/40 transition-transform group-hover:translate-x-0.5 group-hover:text-[#3ECF6F]"
+                      >
+                        &rarr;
+                      </span>
                     </button>
                   ))}
                 </div>
 
                 {/* Interview Window Summary */}
                 <div className="mt-6 rounded-2xl border border-[#3ECF6F]/25 bg-black/30 p-4">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#3ECF6F]">
-                    <CalendarClock className="h-4 w-4" aria-hidden="true" />
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#3ECF6F]">
                     Interview Dates &bull; 30-Min Google Meet
                   </div>
                   <div className="mt-3 grid grid-cols-3 gap-2">

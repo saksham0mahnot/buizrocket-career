@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, CalendarDays, Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 export interface NavItem {
@@ -106,7 +105,6 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={(e) => handleLinkClick(e, 'booking')}
             className="inline-flex items-center gap-1.5 rounded-xl border border-[#071512]/18 bg-white/80 px-3.5 2xl:px-4 py-2.5 text-[12.5px] 2xl:text-[13px] font-bold text-[#071512] transition-all hover:border-[#1A7A3C]/40 hover:bg-white hover:text-[#1A7A3C] whitespace-nowrap"
           >
-            <CalendarDays className="h-4 w-4 text-[#1A7A3C]" aria-hidden="true" />
             Schedule Interview
           </a>
           <a
@@ -115,7 +113,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#1A7A3C] px-3.5 2xl:px-4.5 py-2.5 text-[12.5px] 2xl:text-[13px] font-bold text-white shadow-sm shadow-[#1A7A3C]/25 transition-all hover:bg-[#146330] hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#1A7A3C]/30 whitespace-nowrap"
           >
             Explore Opportunities
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
 
@@ -128,7 +126,15 @@ export const Header: React.FC<HeaderProps> = ({
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-navigation"
         >
-          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileMenuOpen ? (
+            <span aria-hidden="true" className="text-xl leading-none font-bold">&times;</span>
+          ) : (
+            <span aria-hidden="true" className="flex flex-col gap-1.5 w-5">
+              <span className="block h-0.5 w-full rounded-full bg-current" />
+              <span className="block h-0.5 w-full rounded-full bg-current" />
+              <span className="block h-0.5 w-full rounded-full bg-current" />
+            </span>
+          )}
         </button>
       </div>
 
@@ -165,14 +171,13 @@ export const Header: React.FC<HeaderProps> = ({
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1A7A3C] px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#146330]"
             >
               Explore Opportunities
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span aria-hidden="true">&rarr;</span>
             </a>
             <a
               href="#booking"
               onClick={(e) => handleLinkClick(e, 'booking')}
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#071512]/15 bg-[#F6F3EC] px-4 py-3 text-sm font-bold text-[#071512] hover:border-[#1A7A3C]/40"
             >
-              <CalendarDays className="h-4 w-4 text-[#1A7A3C]" aria-hidden="true" />
               Schedule Interview
             </a>
           </div>

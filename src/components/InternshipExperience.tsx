@@ -1,15 +1,4 @@
 import React from 'react';
-import {
-  CalendarRange,
-  CheckCircle2,
-  Clock,
-  Gift,
-  Info,
-  Laptop,
-  RefreshCw,
-  ShieldAlert,
-  Target,
-} from 'lucide-react';
 
 const JOURNEY_STEPS = [
   { step: '01', title: 'Review Roles', desc: 'Explore the 5 internship tracks and expectations.' },
@@ -45,35 +34,30 @@ export const InternshipExperience: React.FC = () => {
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Duration Card */}
           <div className="rounded-3xl border border-[#071512]/10 bg-white p-6 sm:p-8 shadow-xs">
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1A7A3C]/10 text-[#1A7A3C]">
-                <CalendarRange className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#1A7A3C]">
-                  Duration
-                </p>
-                <h3 className="text-xl font-black text-[#071512]">4-Week Cycles</h3>
-              </div>
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#1A7A3C]">
+                Duration
+              </p>
+              <h3 className="mt-1 text-xl font-black text-[#071512]">4-Week Cycles</h3>
             </div>
 
             <ul className="mt-6 space-y-4">
               <li className="flex items-start gap-3 text-[15px] text-[#2A3038]">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1A7A3C]" aria-hidden="true" />
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A7A3C]" />
                 <span>
                   <strong className="text-[#071512]">Minimum commitment: 4 weeks.</strong> Gives you
                   enough time to onboard, collaborate, and contribute to meaningful deliverables.
                 </span>
               </li>
               <li className="flex items-start gap-3 text-[15px] text-[#2A3038]">
-                <RefreshCw className="mt-0.5 h-5 w-5 shrink-0 text-[#1A7A3C]" aria-hidden="true" />
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A7A3C]" />
                 <span>
                   <strong className="text-[#071512]">Extendable in 4-week cycles.</strong> The
                   internship duration can be extended in additional 4-week cycles.
                 </span>
               </li>
               <li className="flex items-start gap-3 text-[15px] text-[#2A3038]">
-                <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#1A7A3C]" aria-hidden="true" />
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A7A3C]" />
                 <span>
                   Extensions depend on <strong className="text-[#071512]">mutual agreement</strong>,
                   performance, availability, and business requirements.
@@ -84,32 +68,27 @@ export const InternshipExperience: React.FC = () => {
 
           {/* Work Arrangement Card */}
           <div className="rounded-3xl border border-[#071512]/10 bg-white p-6 sm:p-8 shadow-xs">
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1A7A3C]/10 text-[#1A7A3C]">
-                <Laptop className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#1A7A3C]">
-                  Work Arrangement
-                </p>
-                <h3 className="text-xl font-black text-[#071512]">Remote &amp; Task-Oriented</h3>
-              </div>
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#1A7A3C]">
+                Work Arrangement
+              </p>
+              <h3 className="mt-1 text-xl font-black text-[#071512]">Remote &amp; Task-Oriented</h3>
             </div>
 
             <ul className="mt-6 space-y-3.5">
               <li className="flex items-start gap-3 text-[15px] text-[#2A3038]">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1A7A3C]" aria-hidden="true" />
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A7A3C]" />
                 <span>Fully remote internship with digital collaboration across teams.</span>
               </li>
               <li className="flex items-start gap-3 text-[15px] text-[#2A3038]">
-                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#1A7A3C]" aria-hidden="true" />
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A7A3C]" />
                 <span>
                   Primarily <strong className="text-[#071512]">5 working days per week</strong>. A
                   5–6-day working structure may apply depending on project requirements.
                 </span>
               </li>
               <li className="flex items-start gap-3 text-[15px] text-[#2A3038]">
-                <Target className="mt-0.5 h-5 w-5 shrink-0 text-[#1A7A3C]" aria-hidden="true" />
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A7A3C]" />
                 <span>
                   Flexible, task-oriented working approach —{' '}
                   <strong className="text-[#071512]">no fixed 9-to-5 schedule</strong>.
@@ -141,8 +120,7 @@ export const InternshipExperience: React.FC = () => {
         <div className="mt-6 rounded-3xl border border-amber-700/20 bg-gradient-to-br from-amber-50/90 via-white to-[#F6F3EC] p-6 sm:p-8 shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-amber-900">
-                <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+              <div className="inline-flex items-center rounded-full bg-amber-100 px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-amber-900">
                 Compensation Disclosure
               </div>
               <h3 className="mt-3 text-xl sm:text-2xl font-black text-[#071512]">
@@ -157,8 +135,7 @@ export const InternshipExperience: React.FC = () => {
             </div>
 
             <div className="lg:col-span-4 rounded-2xl border border-[#1A7A3C]/18 bg-white/95 p-5">
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#1A7A3C]">
-                <Gift className="h-4 w-4" aria-hidden="true" />
+              <div className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#1A7A3C]">
                 Appreciation &amp; Recognition
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-[#374151]">

@@ -1,14 +1,4 @@
 import React, { useState } from 'react';
-import {
-  ArrowRight,
-  Briefcase,
-  CheckCircle2,
-  Code2,
-  GraduationCap,
-  Palette,
-  ShieldCheck,
-  Smartphone,
-} from 'lucide-react';
 import { INTERNSHIP_POSITIONS } from '@/data/internships';
 import type { InternshipId, InternshipPosition } from '@/types';
 
@@ -25,22 +15,6 @@ const CATEGORIES: Array<'All' | InternshipPosition['category']> = [
   'Design',
   'Operations',
 ];
-
-function RoleIcon({ name, color }: { name: InternshipPosition['iconName']; color: string }) {
-  const props = { className: 'h-6 w-6', style: { color }, 'aria-hidden': true as const };
-  switch (name) {
-    case 'code':
-      return <Code2 {...props} />;
-    case 'smartphone':
-      return <Smartphone {...props} />;
-    case 'shield-check':
-      return <ShieldCheck {...props} />;
-    case 'palette':
-      return <Palette {...props} />;
-    case 'briefcase':
-      return <Briefcase {...props} />;
-  }
-}
 
 export const InternshipPositions: React.FC<InternshipPositionsProps> = ({
   selectedPositionId,
@@ -133,30 +107,22 @@ export const InternshipPositions: React.FC<InternshipPositionsProps> = ({
                 <div>
                   {/* Card Top */}
                   <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="flex items-start gap-4">
-                      <div
-                        className={`flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border ${role.accentBg} ${role.accentBorder}`}
-                      >
-                        <RoleIcon name={role.iconName} color={role.accentColor} />
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-[#071512]/6 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#071512]/70">
+                          {role.category}
+                        </span>
+                        <span className="rounded-full bg-[#1A7A3C]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#1A7A3C]">
+                          {role.mode} &bull; {role.duration}
+                        </span>
                       </div>
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-[#071512]/6 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#071512]/70">
-                            {role.category}
-                          </span>
-                          <span className="rounded-full bg-[#1A7A3C]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#1A7A3C]">
-                            {role.mode} &bull; {role.duration}
-                          </span>
-                        </div>
-                        <h3 className="mt-2 text-xl sm:text-2xl font-black tracking-tight text-[#071512]">
-                          {role.title}
-                        </h3>
-                      </div>
+                      <h3 className="mt-2 text-xl sm:text-2xl font-black tracking-tight text-[#071512]">
+                        {role.title}
+                      </h3>
                     </div>
 
                     {isSelected && (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1A7A3C] px-3 py-1 text-xs font-bold text-white">
-                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                         Selected
                       </span>
                     )}
@@ -180,9 +146,9 @@ export const InternshipPositions: React.FC<InternshipPositionsProps> = ({
                             key={item}
                             className="flex items-start gap-2.5 text-sm leading-snug text-[#2A3038]"
                           >
-                            <CheckCircle2
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[#1A7A3C]"
+                            <span
                               aria-hidden="true"
+                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A7A3C]"
                             />
                             <span>{item}</span>
                           </li>
@@ -210,8 +176,7 @@ export const InternshipPositions: React.FC<InternshipPositionsProps> = ({
 
                       {/* What You'll Learn */}
                       <div className="rounded-2xl border border-[#1A7A3C]/15 bg-[#1A7A3C]/[0.04] p-4">
-                        <h4 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[#1A7A3C]">
-                          <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                        <h4 className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#1A7A3C]">
                           What You Can Expect to Learn
                         </h4>
                         <ul className="mt-2.5 space-y-1.5">
@@ -247,7 +212,7 @@ export const InternshipPositions: React.FC<InternshipPositionsProps> = ({
                       }`}
                   >
                     {isSelected ? 'Selected Interview Slot' : 'Apply'}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <span aria-hidden="true">&rarr;</span>
                   </button>
                 </div>
               </article>
